@@ -33,4 +33,31 @@ public class Address {
         this.latitude = data.latitude();
         this.longitude = data.longitude();
     }
+
+    public void update(UpdateAddress data) {
+
+        if(data.street() != null)
+            this.street = data.street();
+
+        if(data.number() != null)
+            this.number = data.number();
+
+        if(data.district() != null)
+            this.district = data.district();
+
+        if(data.city() != null)
+            this.city = data.city();
+
+        if(data.state() != null)
+            this.state = data.state();
+
+        if(data.zipCode() != null)
+            this.zipCode = data.zipCode();
+
+        if(data.latitude() != null)
+            this.latitude = data.latitude();
+
+        if(data.longitude() != null)
+            this.longitude = data.longitude();
+    }
 }
