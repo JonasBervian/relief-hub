@@ -1,8 +1,8 @@
-package relief.hub.api.shelter;
+package relief.hub.api.domain.shelter;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
-import relief.hub.api.address.UpdateAddress;
+import relief.hub.api.domain.address.UpdateAddress;
 
 public record UpdateShelter(
         @NotNull

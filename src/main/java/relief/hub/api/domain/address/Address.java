@@ -1,8 +1,7 @@
-package relief.hub.api.address;
+package relief.hub.api.domain.address;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 

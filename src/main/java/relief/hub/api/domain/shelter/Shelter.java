@@ -1,12 +1,11 @@
-package relief.hub.api.shelter;
+package relief.hub.api.domain.shelter;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import relief.hub.api.address.Address;
-import relief.hub.api.infra.BusinessRuleException;
+import relief.hub.api.domain.address.Address;
 
 @Table(name = "shelters")
 @Entity(name = "Shelter")
@@ -36,13 +35,6 @@ public class Shelter {
     }
 
     public void update(UpdateShelter data) {
-
-        // Check the merged values before changing anything
-        int newPeopleServed = data.peopleServed() != null ? data.peopleServed() : this.peopleServed;
-        int newCapacity = data.capacity() != null ? data.capacity() : this.capacity;
-        if (newPeopleServed > newCapacity)
-            throw new BusinessRuleException("peopleServed must not be greater than capacity");
-
         if(data.name() != null)
             this.name = data.name();
 

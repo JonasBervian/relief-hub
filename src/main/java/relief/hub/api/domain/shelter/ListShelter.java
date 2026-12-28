@@ -1,4 +1,4 @@
-package relief.hub.api.shelter;
+package relief.hub.api.domain.shelter;
 
 public record ListShelter(Long id, String name, Integer peopleServed) {
 

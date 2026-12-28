@@ -2,6 +2,8 @@ package relief.hub.api.infra;
 
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -15,8 +17,17 @@ public class ErrorHandler {
         return ResponseEntity.notFound().build();
     }
 
-    @ExceptionHandler(BusinessRuleException.class)
-    public ResponseEntity<Map<String, String>> handleBusinessRule(BusinessRuleException ex) {
-        return ResponseEntity.badRequest().body(Map.of("message", ex.getMessage()));
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity handleBusinessRule(MethodArgumentNotValidException ex) {
+
+        var errors = ex.getFieldErrors();
+
+        return ResponseEntity.badRequest().body(errors.stream().map(BusinessRuleValidation::new).toList());
+    }
+
+    private record BusinessRuleValidation(String field, String message) {
+        public BusinessRuleValidation(FieldError error) {
+            this(error.getField(), error.getDefaultMessage());
+        }
     }
 }

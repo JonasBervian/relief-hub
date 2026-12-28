@@ -1,4 +1,4 @@
-package relief.hub.api.shelter;
+package relief.hub.api.domain.shelter;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
-import relief.hub.api.address.CreateAddress;
+import relief.hub.api.domain.address.CreateAddress;
 
 public record CreateShelter(
         @NotBlank

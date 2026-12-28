@@ -7,8 +7,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import relief.hub.api.shelter.*;
+import org.springframework.web.util.UriComponentsBuilder;
+import relief.hub.api.domain.shelter.*;
 
 @RestController
 @RequestMapping("shelters")
@@ -19,28 +21,49 @@ public class ShelterController {
 
     @PostMapping
     @Transactional // only for methots who save data
-    public void create(@RequestBody @Valid CreateShelter data) {
-        repository.save(new Shelter(data));
+    public ResponseEntity create(@RequestBody @Valid CreateShelter data, UriComponentsBuilder uriBuilder) {
+
+        var shelter = new Shelter(data);
+        repository.save(shelter);
+
+        var uri = uriBuilder.path("/shelters/{id}").buildAndExpand(shelter.getId()).toUri();
+
+        return ResponseEntity.created(uri).body(new ShelterDetails(shelter));
     }
 
     @GetMapping
-    public Page<ListShelter> list(@PageableDefault(size = 10, sort = {"name"}) Pageable pagniation){
-        return repository.findAllByActiveTrue(pagniation).map(ListShelter::new);
+    public ResponseEntity<Page<ListShelter>> list(@PageableDefault(size = 10, sort = {"name"}) Pageable pagniation){
+
+        var page = repository.findAllByActiveTrue(pagniation).map(ListShelter::new);
+        return ResponseEntity.ok(page);
     }
 
     @PutMapping
     @Transactional
-    public void update(@RequestBody @Valid UpdateShelter data){
+    public ResponseEntity update(@RequestBody @Valid UpdateShelter data){
+
         var shelter = repository.findByIdAndActiveTrue(data.id())
                 .orElseThrow(EntityNotFoundException::new);
         shelter.update(data);
+
+        return ResponseEntity.ok(new ShelterDetails(shelter));
     }
 
     @DeleteMapping("/{id}")
     @Transactional
-    public void delete(@PathVariable Long id){
+    public ResponseEntity delete(@PathVariable Long id){
         var shelter = repository.findByIdAndActiveTrue(id)
                 .orElseThrow(EntityNotFoundException::new);
         shelter.delete();
+
+        return ResponseEntity.noContent().build();
+    }
+
+
+    @GetMapping("/{id}")
+    public ResponseEntity details(@PathVariable Long id){
+
+        var shelter = repository.getReferenceById(id);
+        return ResponseEntity.ok(new ShelterDetails(shelter));
     }
 }

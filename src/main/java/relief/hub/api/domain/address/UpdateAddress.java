@@ -1,4 +1,4 @@
-package relief.hub.api.address;
+package relief.hub.api.domain.address;
 
 import jakarta.validation.constraints.*;
 

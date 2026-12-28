@@ -1,4 +1,4 @@
-package relief.hub.api.shelter;
+package relief.hub.api.domain.shelter;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

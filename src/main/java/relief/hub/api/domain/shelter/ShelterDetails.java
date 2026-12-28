@@ -1,9 +1,6 @@
-package relief.hub.api.shelter;
+package relief.hub.api.domain.shelter;
 
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.*;
-import relief.hub.api.address.Address;
-import relief.hub.api.address.UpdateAddress;
+import relief.hub.api.domain.address.Address;
 
 public record ShelterDetails(Long id, String name, Integer peopleServed, Integer capacity, Boolean active, Address address) {
 
